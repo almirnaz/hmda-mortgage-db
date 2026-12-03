@@ -1,0 +1,14 @@
+{
+  "source": "FFIEC HMDA Public LAR, One Year 2024",
+  "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=CA,TX&years=2024&actions_taken=1,2,3",
+  "filters": {
+    "states": ["CA", "TX"],
+    "year": 2024,
+    "actions_taken": [1, 2, 3]
+  },
+  "file": "data/raw/hmda_2024_ca_tx.csv",
+  "bytes": 547488890,
+  "sha256": "ca03bdf34e16604992148ec6502f327fd4e493c42a75bf406a3cbe7985ffa22a",
+  "columns": 99,
+  "source_rows": 1438117
+}

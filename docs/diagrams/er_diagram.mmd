@@ -1,0 +1,64 @@
+erDiagram
+    SOURCE_BATCH ||--o{ APPLICATION : contains
+    LENDER ||--o{ APPLICATION : receives
+    STATE ||--o{ COUNTY : includes
+    STATE ||--o{ APPLICATION : locates
+    COUNTY |o--o{ APPLICATION : locates
+    ACTION_TYPE ||--o{ APPLICATION : describes
+    LOAN_TYPE |o--o{ APPLICATION : describes
+    LOAN_PURPOSE |o--o{ APPLICATION : describes
+    APPLICATION ||--o| PROPERTY : has
+    APPLICATION ||--o| APPLICANT_ATTRIBUTES : has
+
+    SOURCE_BATCH {
+        bigint batch_id PK
+        text source_url
+        char sha256
+    }
+    LENDER {
+        text lei PK
+    }
+    STATE {
+        char state_code PK
+    }
+    COUNTY {
+        char state_code PK
+        char county_code PK
+    }
+    ACTION_TYPE {
+        smallint action_code PK
+        text description
+    }
+    LOAN_TYPE {
+        smallint loan_type_code PK
+        text description
+    }
+    LOAN_PURPOSE {
+        smallint loan_purpose_code PK
+        text description
+    }
+    APPLICATION {
+        bigint application_id PK
+        bigint batch_id FK
+        bigint source_row
+        text lei FK
+        char state_code FK
+        char county_code FK
+        smallint action_code FK
+        numeric loan_amount
+    }
+    PROPERTY {
+        bigint application_id PK, FK
+        numeric property_value
+        numeric reported_ltv
+    }
+    APPLICANT_ATTRIBUTES {
+        bigint application_id PK, FK
+        numeric income_thousands
+        text dti_band
+    }
+    AUDIT_LOG {
+        bigint audit_id PK
+        timestamptz event_at
+        text operation
+    }

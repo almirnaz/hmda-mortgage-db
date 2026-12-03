@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.env
+data/raw/
+tmp_pg_smoke/
+*.log
