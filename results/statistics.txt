@@ -1,0 +1,77 @@
+      table_name      | estimated_rows | table_size | index_size | total_size 
+----------------------+----------------+------------+------------+------------
+ application          |        1438117 | 150 MB     | 103 MB     | 253 MB
+ applicant_attributes |        1438117 | 65 MB      | 71 MB      | 136 MB
+ property             |        1438117 | 77 MB      | 31 MB      | 108 MB
+ mv_lender_outcomes   |           1822 | 256 kB     | 88 kB      | 384 kB
+ lender               |              0 | 96 kB      | 96 kB      | 232 kB
+ county               |              0 | 16 kB      | 32 kB      | 72 kB
+ source_batch         |              0 | 8192 bytes | 32 kB      | 48 kB
+ loan_purpose         |              0 | 8192 bytes | 16 kB      | 32 kB
+ audit_log            |              0 | 8192 bytes | 16 kB      | 32 kB
+ loan_type            |              0 | 8192 bytes | 16 kB      | 32 kB
+ action_type          |              0 | 8192 bytes | 16 kB      | 32 kB
+ state                |              0 | 8192 bytes | 16 kB      | 24 kB
+(12 rows)
+
+      table_name      | seq_scan | seq_tup_read | idx_scan | idx_tup_fetch | n_tup_ins | n_tup_upd | n_tup_del 
+----------------------+----------+--------------+----------+---------------+-----------+-----------+-----------
+ application          |       97 |     53210329 |      108 |          7943 |         0 |         1 |         0
+ applicant_attributes |       34 |     17257404 |       34 |        117063 |         0 |         0 |         0
+ property             |       22 |     12943053 |       64 |         63544 |         0 |         0 |         0
+ mv_lender_outcomes   |        6 |        10932 |        1 |          1822 |      3644 |         0 |         0
+ action_type          |       27 |           81 |        0 |             0 |         0 |         0 |         0
+ source_batch         |        1 |            1 |        0 |             0 |         0 |         0 |         0
+ audit_log            |        1 |            1 |        0 |             0 |         1 |         0 |         0
+ county               |        0 |            0 |        0 |             0 |         0 |         0 |         0
+ loan_purpose         |        0 |            0 |       64 |            64 |         0 |         0 |         0
+ state                |        0 |            0 |        0 |             0 |         0 |         0 |         0
+ loan_type            |        0 |            0 |       17 |            17 |         0 |         0 |         0
+ lender               |        0 |            0 |       18 |             0 |         0 |         0 |         0
+(12 rows)
+
+      table_name      |             index_name              | idx_scan | idx_tup_read | idx_tup_fetch | index_size 
+----------------------+-------------------------------------+----------+--------------+---------------+------------
+ application          | application_pkey                    |       97 |           97 |            45 | 31 MB
+ loan_purpose         | loan_purpose_pkey                   |       64 |           64 |            64 | 16 kB
+ property             | property_pkey                       |       64 |           64 |            32 | 31 MB
+ applicant_attributes | applicant_attributes_pkey           |       27 |           27 |             1 | 31 MB
+ lender               | lender_pkey                         |       18 |           18 |             0 | 96 kB
+ loan_type            | loan_type_pkey                      |       17 |           17 |            17 | 16 kB
+ applicant_attributes | idx_applicant_income                |        7 |       175613 |             0 | 41 MB
+ application          | idx_application_type_action         |        4 |      1445890 |          7773 | 9752 kB
+ application          | idx_application_denial              |        3 |       205671 |             0 | 9888 kB
+ application          | idx_application_lei                 |        3 |           75 |             0 | 10184 kB
+ application          | application_batch_id_source_row_key |        1 |      1438117 |             0 | 43 MB
+ mv_lender_outcomes   | idx_mv_lender_state                 |        1 |         1822 |          1822 | 88 kB
+ action_type          | action_type_pkey                    |        0 |            0 |             0 | 16 kB
+ audit_log            | audit_log_pkey                      |        0 |            0 |             0 | 16 kB
+ county               | county_pkey                         |        0 |            0 |             0 | 32 kB
+ source_batch         | source_batch_pkey                   |        0 |            0 |             0 | 16 kB
+ source_batch         | source_batch_source_url_sha256_key  |        0 |            0 |             0 | 16 kB
+ state                | state_pkey                          |        0 |            0 |             0 | 16 kB
+(18 rows)
+
+      table_name      | heap_blks_read | heap_blks_hit | idx_blks_read | idx_blks_hit 
+----------------------+----------------+---------------+---------------+--------------
+ application          |         754876 |            68 |          7195 |          110
+ applicant_attributes |         129825 |            19 |           769 |           19
+ property             |         120097 |            21 |           144 |           55
+ mv_lender_outcomes   |            329 |           101 |            15 |            0
+ action_type          |             24 |             3 |             5 |            0
+ loan_type            |             13 |             4 |            28 |            2
+ loan_purpose         |              5 |            59 |            48 |           29
+ lender               |              5 |            13 |            21 |           22
+ source_batch         |              1 |             0 |             2 |            0
+ audit_log            |              0 |             1 |             1 |            2
+ state                |              0 |             0 |             0 |            0
+ county               |              0 |             0 |             0 |            0
+(12 rows)
+
+  pid  | duration | wait_event_type |                          query_text                           
+-------+----------+-----------------+---------------------------------------------------------------
+ 17396 | 00:00:00 |                 | SELECT pid, now() - query_start AS duration, wait_event_type,+
+       |          |                 |        left(query, 120) AS query_text                        +
+       |          |                 | FROM pg_stat_activit
+(1 row)
+

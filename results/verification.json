@@ -1,0 +1,83 @@
+{
+  "sample_application_1": {
+    "application_id": 1,
+    "lei": "EQTWLK1G7ODGC2MGLV11",
+    "state_code": "TX",
+    "county_code": "48201",
+    "action_code": 1,
+    "loan_amount": "1235000.00",
+    "interest_rate": "6.7500",
+    "property_value": "1645000.00",
+    "reported_ltv": "75",
+    "income_thousands": "686.00",
+    "dti_band": "47"
+  },
+  "top5_income_applications": [
+    [
+      852954,
+      "CA",
+      "25553583.00",
+      "40005000.00",
+      "500005000.00"
+    ],
+    [
+      1262305,
+      "CA",
+      "11880258.00",
+      "725000.00",
+      null
+    ],
+    [
+      717896,
+      "CA",
+      "10800364.00",
+      "128005000.00",
+      "160005000.00"
+    ],
+    [
+      1039441,
+      "CA",
+      "8127644.00",
+      "855000.00",
+      "96005000.00"
+    ],
+    [
+      162678,
+      "CA",
+      "6964107.00",
+      "14505000.00",
+      "6305000.00"
+    ]
+  ],
+  "coverage_below_80_by_state": [
+    [
+      "CA",
+      880
+    ],
+    [
+      "TX",
+      1947
+    ]
+  ],
+  "action_counts": [
+    [
+      1,
+      1005926
+    ],
+    [
+      2,
+      67179
+    ],
+    [
+      3,
+      365012
+    ]
+  ],
+  "materialized_view_rows": 1822,
+  "application_1_ltv_band": "ниже 80%",
+  "exported_lender_rows": 1822,
+  "analyst_can_read_aggregate": true,
+  "analyst_blocked_detail": true,
+  "admin_update_audited_in_transaction": true,
+  "invalid_amount_blocked": true
+}

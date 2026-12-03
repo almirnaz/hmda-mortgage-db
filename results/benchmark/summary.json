@@ -1,0 +1,176 @@
+{
+  "before_B1_cold": {
+    "execution_ms": 411.51,
+    "scan_types": [
+      "Seq Scan",
+      "Index Scan"
+    ],
+    "shared_hit": 82,
+    "shared_read": 8335
+  },
+  "before_B1_warm": {
+    "execution_ms": 378.962,
+    "scan_types": [
+      "Seq Scan",
+      "Index Scan"
+    ],
+    "shared_hit": 66,
+    "shared_read": 8351
+  },
+  "before_B2_cold": {
+    "execution_ms": 393.875,
+    "scan_types": [
+      "Index Only Scan",
+      "Seq Scan"
+    ],
+    "shared_hit": 2,
+    "shared_read": 19174
+  },
+  "before_B2_warm": {
+    "execution_ms": 402.928,
+    "scan_types": [
+      "Index Only Scan",
+      "Seq Scan"
+    ],
+    "shared_hit": 5,
+    "shared_read": 19170
+  },
+  "before_B3_cold": {
+    "execution_ms": 375.835,
+    "scan_types": [
+      "Seq Scan"
+    ],
+    "shared_hit": 0,
+    "shared_read": 19169
+  },
+  "before_B3_warm": {
+    "execution_ms": 353.722,
+    "scan_types": [
+      "Seq Scan"
+    ],
+    "shared_hit": 0,
+    "shared_read": 19169
+  },
+  "before_B4_cold": {
+    "execution_ms": 391.262,
+    "scan_types": [
+      "Seq Scan",
+      "Index Scan"
+    ],
+    "shared_hit": 43,
+    "shared_read": 19198
+  },
+  "before_B4_warm": {
+    "execution_ms": 330.786,
+    "scan_types": [
+      "Seq Scan",
+      "Index Scan"
+    ],
+    "shared_hit": 38,
+    "shared_read": 19197
+  },
+  "before_B5_cold": {
+    "execution_ms": 523.877,
+    "scan_types": [
+      "Seq Scan"
+    ],
+    "shared_hit": 14,
+    "shared_read": 27475
+  },
+  "before_B5_warm": {
+    "execution_ms": 440.675,
+    "scan_types": [
+      "Seq Scan"
+    ],
+    "shared_hit": 16,
+    "shared_read": 27473
+  },
+  "after_B1_cold": {
+    "execution_ms": 1.471,
+    "scan_types": [
+      "Index Only Scan",
+      "Index Scan"
+    ],
+    "shared_hit": 10,
+    "shared_read": 34
+  },
+  "after_B1_warm": {
+    "execution_ms": 0.818,
+    "scan_types": [
+      "Index Only Scan",
+      "Index Scan"
+    ],
+    "shared_hit": 16,
+    "shared_read": 28
+  },
+  "after_B2_cold": {
+    "execution_ms": 21.512,
+    "scan_types": [
+      "Index Only Scan",
+      "Bitmap Heap Scan",
+      "Bitmap Index Scan"
+    ],
+    "shared_hit": 3,
+    "shared_read": 7
+  },
+  "after_B2_warm": {
+    "execution_ms": 0.248,
+    "scan_types": [
+      "Index Only Scan",
+      "Bitmap Heap Scan",
+      "Bitmap Index Scan"
+    ],
+    "shared_hit": 10,
+    "shared_read": 0
+  },
+  "after_B3_cold": {
+    "execution_ms": 30.248,
+    "scan_types": [
+      "Index Only Scan"
+    ],
+    "shared_hit": 2,
+    "shared_read": 62
+  },
+  "after_B3_warm": {
+    "execution_ms": 10.618,
+    "scan_types": [
+      "Index Only Scan"
+    ],
+    "shared_hit": 1,
+    "shared_read": 60
+  },
+  "after_B4_cold": {
+    "execution_ms": 26.895,
+    "scan_types": [
+      "Index Scan"
+    ],
+    "shared_hit": 8,
+    "shared_read": 1456
+  },
+  "after_B4_warm": {
+    "execution_ms": 17.228,
+    "scan_types": [
+      "Index Scan"
+    ],
+    "shared_hit": 6,
+    "shared_read": 1452
+  },
+  "after_B5_cold": {
+    "execution_ms": 324.79,
+    "scan_types": [
+      "Seq Scan",
+      "Index Only Scan"
+    ],
+    "shared_hit": 29,
+    "shared_read": 19401
+  },
+  "after_B5_warm": {
+    "execution_ms": 344.044,
+    "scan_types": [
+      "Seq Scan",
+      "Index Only Scan"
+    ],
+    "shared_hit": 23,
+    "shared_read": 19407
+  }
+}

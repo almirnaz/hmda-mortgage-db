@@ -1,0 +1,61 @@
+CREATE EXTENSION
+ calls | total_ms | mean_ms | shared_blks_read |                                 query_text                                 
+-------+----------+---------+------------------+----------------------------------------------------------------------------
+     1 |   3409.8 |  3409.8 |            37602 | REFRESH MATERIALIZED VIEW hmda.mv_lender_outcomes
+     1 |   1615.5 |  1615.5 |            29079 | SELECT a.application_id, a.state_code, a.loan_amount, p.property_value,   +
+       |          |         |                  |        round($1 * p.property_value / a.loan_amou
+     1 |    507.9 |   507.9 |            19173 | WITH lender_counts AS (                                                   +
+       |          |         |                  |     SELECT state_code, lei, count(*) AS originated                        +
+       |          |         |                  |     FROM hmda.application                                                 +
+       |          |         |                  |     WHERE action_co
+     1 |    452.3 |   452.3 |            19411 | SELECT a.state_code, d.description AS decision,                           +
+       |          |         |                  |        count(*) AS applications,                                          +
+       |          |         |                  |        count(x.income_thousands) AS kno
+     1 |     27.8 |    27.8 |               34 | WITH top_income AS (                                                      +
+       |          |         |                  |     SELECT application_id, income_thousands                               +
+       |          |         |                  |     FROM hmda.applicant_attributes                                        +
+       |          |         |                  |     WHERE income_tho
+     1 |     23.5 |    23.5 |             1454 | SELECT a.state_code, t.description AS loan_type, p.description AS purpose,+
+       |          |         |                  |        count(*) AS originations,                                          +
+       |          |         |                  |        count
+     1 |     10.9 |    10.9 |               63 | SELECT a.state_code, a.denial_reason_1, count(*) AS denials               +
+       |          |         |                  | FROM hmda.application AS a                                                +
+       |          |         |                  | WHERE a.state_code = $1 AND a.act
+     1 |      3.5 |     3.5 |                4 | CREATE EXTENSION IF NOT EXISTS pg_stat_statements
+     1 |      1.8 |     1.8 |               35 | SELECT lei, state_code, applications, denied, denial_pct,                 +
+       |          |         |                  |        known_income, avg_income_thousands, avg_property_value,
+     1 |      0.7 |     0.7 |                7 | SELECT l.lei, count(*) AS applications,                                   +
+       |          |         |                  |        count(*) FILTER (WHERE a.action_code = $1) AS originated,          +
+       |          |         |                  |        count(*)
+(10 rows)
+
+ calls | total_ms |                                 query_text                                 
+-------+----------+----------------------------------------------------------------------------
+     1 |   3409.8 | REFRESH MATERIALIZED VIEW hmda.mv_lender_outcomes
+     1 |   1615.5 | SELECT a.application_id, a.state_code, a.loan_amount, p.property_value,   +
+       |          |        round($1 * p.property_value / a.loan_amou
+     1 |    507.9 | WITH lender_counts AS (                                                   +
+       |          |     SELECT state_code, lei, count(*) AS originated                        +
+       |          |     FROM hmda.application                                                 +
+       |          |     WHERE action_co
+     1 |    452.3 | SELECT a.state_code, d.description AS decision,                           +
+       |          |        count(*) AS applications,                                          +
+       |          |        count(x.income_thousands) AS kno
+     1 |     27.8 | WITH top_income AS (                                                      +
+       |          |     SELECT application_id, income_thousands                               +
+       |          |     FROM hmda.applicant_attributes                                        +
+       |          |     WHERE income_tho
+     1 |     23.5 | SELECT a.state_code, t.description AS loan_type, p.description AS purpose,+
+       |          |        count(*) AS originations,                                          +
+       |          |        count
+     1 |     10.9 | SELECT a.state_code, a.denial_reason_1, count(*) AS denials               +
+       |          | FROM hmda.application AS a                                                +
+       |          | WHERE a.state_code = $1 AND a.act
+     1 |      3.5 | CREATE EXTENSION IF NOT EXISTS pg_stat_statements
+     1 |      1.8 | SELECT lei, state_code, applications, denied, denial_pct,                 +
+       |          |        known_income, avg_income_thousands, avg_property_value,
+     1 |      1.0 | SELECT calls, round(total_exec_time::numeric, $1) AS total_ms,            +
+       |          |        round(mean_exec_time::numeric, $2) AS mean_ms,                     +
+       |          |    
+(10 rows)
+
