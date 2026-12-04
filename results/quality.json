@@ -1,0 +1,11 @@
+{
+  "applications": 1438117,
+  "missing_property_value": 68912,
+  "missing_ltv": 141051,
+  "missing_income": 89833,
+  "missing_interest_rate": 384947,
+  "source_rows_loaded": 1438117,
+  "property_rows": 1438117,
+  "applicant_rows": 1438117,
+  "duplicate_source_keys": 0
+}

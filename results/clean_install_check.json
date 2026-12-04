@@ -1,0 +1,19 @@
+{
+  "environment": "Windows, Python 3.13, PostgreSQL 18.6",
+  "full_archive_check": {
+    "method": "ZIP extracted to a new folder; new empty database",
+    "applications_loaded": 1438117,
+    "rejected_rows": 0,
+    "duplicate_source_keys": 0,
+    "queries_completed": 8,
+    "materialized_view_rows": 1822,
+    "csv_export_rows": 1822,
+    "unit_tests_passed": 3
+  },
+  "portable_setup_check": {
+    "method": "Updated ZIP extracted to another folder; setup_database.py used on 100 real CSV rows",
+    "applications_loaded": 100,
+    "duplicate_source_keys": 0,
+    "csv_export_rows": 1
+  }
+}
